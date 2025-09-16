@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery</title>
+</head>
+
+<body>
+    <button class="show">Show</button>
+    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Placeat doloribus sit adipisci ut!</p>
+    <button class="hide">Hide</button>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.hide').on('click', function () {
+                $('p').css('border', '2px solid green');
+                $('p').css('display', 'inline-block');
+                $('p').css('padding', '5px');
+                $('p').fadeOut();
+            });
+            $('.show').on('click', function () {
+                $('p').css('border', 'none');
+                $('p').fadeIn();
+            });
+            $('.show').css('display', 'block')
+            $('.hide').css('display', 'block')
+        })
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Slider</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <!-- Bootstrap CSS v5.2.1 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <div id="carouselExample" class="carousel slide">
+        <div class="carousel-inner p-3">
+            <div class="carousel-item active">
+                <img src="https://blogs-images.forbes.com/trevornace/files/2017/12/lightning-storm-australia.jpg"
+                    height="647" class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.techinsider.ru/upload/img_cache/5fe/5fe8ebe3a8f63d09eac1079c73716285_ce_1920x1024x0x129_cropped_1200x628.jpg"
+                    height="647" class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="https://cs13.pikabu.ru/post_img/2020/06/25/4/og_og_1593061651236838359.jpg"
+                    class="d-block w-100" height="647" alt="...">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-slide="prev" id="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-slide="next" id="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- Bootstrap JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>
+
+    <script src="./jquery-3.7.1.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#next').on('click', function () {
+                if ($('.active').next().hasClass('carousel-item')) {
+                    $('.active').removeClass('active').next().addClass('active');
+                }else{
+                    $('.active').removeClass('active').parent().children().first().addClass('active');
+                }
+            })
+            $('#prev').on('click', function() {
+                if($('.active').prev().hasClass('carousel-item')){
+                    $('.active').removeClass('active').prev().addClass('active');
+                }else{
+                    $('.active').removeClass('active').parent().children().last().addClass('active');
+                }
+            })
+        })
+    </script>
+</body>
+
+</html>
